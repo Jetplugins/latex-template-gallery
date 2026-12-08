@@ -2,6 +2,9 @@ name: Gallery release
 on:
   push:
     tags: ['v*']
+concurrency:
+  group: gallery-release-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
